@@ -3,7 +3,7 @@ import Icon from "./Icon";
 
 const Post = () => {
   return (
-    <div className="flex flex-col gap-2 p-2">
+    <div className="flex flex-col gap-2 p-2 hover:bg-gray-50 rounded-3xl">
       <div className="flex gap-2">
         <p>r/BCIT</p>
         <p>3 days ago</p>
@@ -17,8 +17,22 @@ const Post = () => {
       </h2>
 
       <div className="flex gap-2">
-        <Icon icon={<FaArrowUp />} title="1" href="" color="black"></Icon>
-        <Icon icon={<FaArrowDown />} title="1" href="" color="black"></Icon>
+        <Icon
+          icon={<FaArrowUp />}
+          title="1"
+          href=""
+          size="16"
+          color="black"
+          className="bg-gray-50"
+        ></Icon>
+        <Icon
+          icon={<FaArrowDown />}
+          title="1"
+          href=""
+          size="16"
+          color="black"
+          className="bg-gray-50"
+        ></Icon>
       </div>
     </div>
   );
