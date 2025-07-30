@@ -23,7 +23,6 @@ const Icon = ({
       value={{
         color,
         size,
-        // className,
       }}
     >
       <a

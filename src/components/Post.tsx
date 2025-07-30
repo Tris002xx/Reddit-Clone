@@ -3,7 +3,7 @@ import Icon from "./Icon";
 
 const Post = () => {
   return (
-    <div className="flex flex-col gap-2 p-2 hover:bg-gray-50 rounded-3xl">
+    <div className="flex flex-col gap-2 p-2 max-w-240 hover:bg-gray-50 rounded-3xl">
       <div className="flex gap-2">
         <p>r/BCIT</p>
         <p>3 days ago</p>

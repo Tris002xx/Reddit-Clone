@@ -1,24 +1,35 @@
-import TopBar from "./components/TopBar";
 import "./App.css";
-import Post from "./components/Post";
+
+// React Tools
+import { createContext, useState } from "react";
+
+interface SideBarContextType {
+  showSideBar: boolean;
+  setShowSideBar: (value: boolean) => void;
+}
+
+const SideBarContext = createContext<SideBarContextType | undefined>(undefined);
+
+// Components
+import PostsContainer from "./components/PostsContainer";
 import SideBar from "./components/SideBar";
+import TopBar from "./components/TopBar";
 
 function App() {
+  const [showSideBar, setShowSideBar] = useState(true);
+
   return (
     <>
-      <TopBar></TopBar>
-      <main className="flex gap-20">
-        <SideBar></SideBar>
-
-        <div className="flex flex-col items-center gap-2 p-2 flex-1">
-          <Post></Post>
-          <Post></Post>
-          <Post></Post>
-          <Post></Post>
-        </div>
-      </main>
+      <SideBarContext.Provider value={{ showSideBar, setShowSideBar }}>
+        <TopBar></TopBar>
+        <main className="flex gap-20">
+          <SideBar></SideBar>
+          <PostsContainer></PostsContainer>
+        </main>
+      </SideBarContext.Provider>
     </>
   );
 }
 
+export { SideBarContext };
 export default App;

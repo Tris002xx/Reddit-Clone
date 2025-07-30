@@ -1,11 +1,11 @@
-import { useState } from "react";
 import { type ReactElement } from "react";
 import { twMerge } from "tailwind-merge";
+import { useSideBar } from "../hooks/useSideBar";
 import Icon from "./Icon";
 
 // Icons
 import { GoHome } from "react-icons/go";
-import { CiMenuBurger } from "react-icons/ci";
+import { RxHamburgerMenu } from "react-icons/rx";
 
 interface SideBarLink {
   id: string;
@@ -49,42 +49,69 @@ const defaultSections: SideBarSection[] = [
 ];
 
 const SideBar = ({ className, sections = defaultSections }: SideBarProps) => {
-  const [showSidebar, setShowSidebar] = useState(true);
+  const { showSideBar, setShowSideBar } = useSideBar();
 
   return (
     <>
+      {/* Mobile overlay backdrop */}
+      {showSideBar && (
+        <div
+          className="fixed inset-0 z-40 lg:hidden"
+          style={{ backgroundColor: "rgba(0, 0, 0, 0.3)" }}
+          onClick={() => setShowSideBar(false)}
+        />
+      )}
+
       <nav
         className={twMerge(
           className,
-          `hidden md:block relative transition-all border-r-1 border-gray-300 ease-in-out duration-300 h-screen md:overflow-y-auto`,
-          showSidebar ? "md:w-[350px]" : "md:w-[20px]"
+          // Mobile: fixed overlay, Desktop: normal sidebar
+          "fixed lg:relative transition-all border-r-1 border-gray-300 ease-in-out duration-300 h-screen overflow-y-auto bg-white",
+          // Mobile positioning and z-index
+          "top-14 left-0 z-50 lg:z-auto lg:top-0",
+          // Width and visibility logic
+          showSideBar
+            ? "w-[350px] translate-x-0"
+            : "w-[350px] -translate-x-full lg:translate-x-0 lg:w-[20px]"
         )}
       >
-        {sections.map((section) => (
-          <ul
-            className="border-b-1 border-gray-300 p-2 mt-2 mb-0 m-4 min-w-[200px]"
-            key={section.id}
-          >
-            {section.title && (
-              <span className="flex gap-4 pt-3 pb-3 pl-5 pr-35 hover:bg-gray-300">
-                {section.title}
-              </span>
-            )}
+        {showSideBar && (
+          <>
+            {sections.map((section) => (
+              <ul
+                className="border-b-1 border-gray-100 p-2 mt-2 mb-0 m-4 min-w-[200px]"
+                key={section.id}
+              >
+                {section.title && (
+                  <span className="flex gap-4 pt-3 pb-3 pl-5 pr-35 hover:bg-gray-100">
+                    {section.title}
+                  </span>
+                )}
 
-            {section.links.map((link) =>
-              link.icon ? (
-                <Icon icon={link.icon} title={link.name} key={link.id}></Icon>
-              ) : null
-            )}
-          </ul>
-        ))}
+                {section.links.map((link) =>
+                  link.icon ? (
+                    <Icon
+                      icon={link.icon}
+                      title={link.name}
+                      color="#FF4500"
+                      key={link.id}
+                    />
+                  ) : null
+                )}
+              </ul>
+            ))}
+          </>
+        )}
       </nav>
 
       <button
-        className="hidden md:block md:relative md:right-24 md:w-1 md:h-1 md:top-12"
-        onClick={() => setShowSidebar((prev) => !prev)}
+        className="hidden lg:block lg:relative lg:right-24 lg:w-1 lg:h-1 lg:top-12"
+        onClick={() => setShowSideBar(!showSideBar)}
       >
-        <CiMenuBurger size={28} className="border-1 border-black bg-white hover:bg-gray-100 rounded-2xl p-1"/>
+        <RxHamburgerMenu
+          size={28}
+          className="border-1 border-black bg-white hover:bg-gray-100 rounded-2xl p-1"
+        />
       </button>
     </>
   );
