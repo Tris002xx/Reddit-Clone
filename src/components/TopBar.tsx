@@ -8,7 +8,7 @@ const TopBar = () => {
       <Icon icon={<FaReddit />} title="Threadit" href="" color="#FF4500" />
       <Icon icon={<FaRegMessage />} title="Message" href="" color="#FF4500" />
       <Icon icon={<FaPlus />} title="Create" href="" color="#FF4500" />
-      <Icon icon={<FaRegBell />} title="Create" href="" color="#FF4500" />
+      <Icon icon={<FaRegBell />} title="Inbox" href="" color="#FF4500" />
     </nav>
   );
 };

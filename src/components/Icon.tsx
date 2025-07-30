@@ -15,7 +15,7 @@ const Icon = ({
   title,
   href = "",
   color = "",
-  size = "34",
+  size = "24",
   className = "",
 }: IconProps) => {
   return (
@@ -23,10 +23,16 @@ const Icon = ({
       value={{
         color,
         size,
-        className,
+        // className,
       }}
     >
-      <a href={href} className="flex gap-2 p-2 items-center">
+      <a
+        href={href}
+        className={
+          "flex gap-2 p-2 items-center hover:bg-gray-100 rounded-3xl " +
+          className
+        }
+      >
         <div>{icon}</div>
         <h3>{title}</h3>
       </a>
