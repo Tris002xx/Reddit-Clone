@@ -1,14 +1,18 @@
-import { FaArrowDown, FaArrowUp } from "react-icons/fa6";
+import { FaArrowDown, FaArrowUp, FaRProject } from "react-icons/fa6";
 import Icon from "./Icon";
 
-const Post = () => {
+const PostCard = () => {
   return (
     <div className="flex flex-col gap-2 p-2 max-w-240 hover:bg-gray-50 rounded-3xl">
-      <div className="flex gap-2">
-        <p>r/BCIT</p>
-        <p>3 days ago</p>
+      <div className="flex gap-2 items-center">
+        <Icon
+          icon={<FaRProject />}
+          title={"Trotsky29"}
+          className="font-medium"
+        ></Icon>
+        <h2 className="text-gray-400">12h ago</h2>
       </div>
-      <h1>Confirmation of graduation</h1>
+      <h1 className="text-2xl font-medium">Confirmation of graduation</h1>
       <h2>
         Hi does anybody know when we can get the confirmation of graduation from
         BCIT website in student self service. Will it be available there at the
@@ -22,7 +26,6 @@ const Post = () => {
           title="1"
           href=""
           size="16"
-          color="black"
           className="bg-gray-50"
         ></Icon>
         <Icon
@@ -30,7 +33,6 @@ const Post = () => {
           title="1"
           href=""
           size="16"
-          color="black"
           className="bg-gray-50"
         ></Icon>
       </div>
@@ -38,4 +40,4 @@ const Post = () => {
   );
 };
 
-export default Post;
+export default PostCard;

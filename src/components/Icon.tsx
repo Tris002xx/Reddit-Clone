@@ -14,7 +14,7 @@ const Icon = ({
   icon,
   title,
   href = "",
-  color = "",
+  color = "#FF4500",
   size = "24",
   className = "",
 }: IconProps) => {

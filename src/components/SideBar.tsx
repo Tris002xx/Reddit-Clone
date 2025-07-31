@@ -56,8 +56,7 @@ const SideBar = ({ className, sections = defaultSections }: SideBarProps) => {
       {/* Mobile overlay backdrop */}
       {showSideBar && (
         <div
-          className="fixed inset-0 z-40 lg:hidden"
-          style={{ backgroundColor: "rgba(0, 0, 0, 0.3)" }}
+          className="fixed inset-0 bg-black/30 z-40 lg:hidden"
           onClick={() => setShowSideBar(false)}
         />
       )}

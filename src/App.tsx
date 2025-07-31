@@ -7,7 +7,7 @@ interface SideBarContextType {
   showSideBar: boolean;
   setShowSideBar: (value: boolean) => void;
 }
-
+// Contexts
 const SideBarContext = createContext<SideBarContextType | undefined>(undefined);
 
 // Components
@@ -22,7 +22,7 @@ function App() {
     <>
       <SideBarContext.Provider value={{ showSideBar, setShowSideBar }}>
         <TopBar></TopBar>
-        <main className="flex gap-20">
+        <main className="flex gap-20 h-[calc(100vh-4rem)] overflow-hidden">
           <SideBar></SideBar>
           <PostsContainer></PostsContainer>
         </main>
