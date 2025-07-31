@@ -17,7 +17,7 @@ const CommentsContainer = ({
   return shouldShowComments ? (
     <div
       className={twMerge(
-        "flex flex-col gap-8 border-l-1 border-gray-100 p-2",
+        "flex flex-col gap-8 border-l-1 border-gray-300 p-2",
         visible && "hidden"
       )}
       style={{ marginLeft: `${level + 10}px` }}

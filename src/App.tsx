@@ -22,7 +22,7 @@ function App() {
     <>
       <SideBarContext.Provider value={{ showSideBar, setShowSideBar }}>
         <TopBar></TopBar>
-        <main className="flex gap-20 h-[calc(100vh-4rem)] overflow-hidden">
+        <main className="flex gap-12 h-[calc(100vh-4rem)] overflow-hidden">
           <SideBar></SideBar>
           <PostsContainer></PostsContainer>
         </main>
