@@ -16,7 +16,7 @@ import SideBar from "./components/SideBar";
 import TopBar from "./components/TopBar";
 
 function App() {
-  const [showSideBar, setShowSideBar] = useState(true);
+  const [showSideBar, setShowSideBar] = useState(false);
 
   return (
     <>
