@@ -1,14 +1,15 @@
+import { FaBirthdayCake, FaGlobe } from "react-icons/fa";
+
 const SubredditCard = () => {
   return (
-    <div className="hidden lg:block max-w-100 bg-gray-100 p-2 rounded-xl">
+    <div className="hidden lg:block max-w-100 h-fit bg-gray-100 p-2 rounded-xl">
       <div className="flex p-2 justify-between items-center">
         <h1 className="text-xl font-medium">r/cscareerquestions</h1>
         <button className="bg-green-900 text-white font-medium pt-2 pb-2 p-7 rounded-3xl">
           Join
         </button>
       </div>
-
-      <div className="flex flex-col gap-2 p-2">
+      <div className="flex flex-col gap-4 p-2">
         <div>
           <h1 className="font-bold">Computer Science Career Questions</h1>
           <h2 className="text-gray-600">
@@ -18,9 +19,29 @@ const SubredditCard = () => {
             strategies to be successful.
           </h2>
         </div>
-        <div>
-          <h2 className="text-gray-600">Created Mar 19, 2011</h2>
-          <h2 className="text-gray-600">Public</h2>
+        <div className="flex flex-col">
+          <div className="flex gap-2 items-center">
+            <FaBirthdayCake color="gray"></FaBirthdayCake>
+            <h2 className="text-gray-600">Created Mar 19, 2011</h2>
+          </div>
+          <div className="flex gap-2 items-center">
+            <FaGlobe color="gray"></FaGlobe>
+            <h2 className="text-gray-600">Public</h2>
+          </div>
+        </div>
+        <div className="flex justify-between">
+          <div className="flex flex-col gap-1">
+            <h1 className="font-bold">44K</h1>
+            <h2 className="text-gray-600">roles to fill</h2>
+          </div>
+          <div className="flex flex-col gap-1">
+            <h1 className="font-bold">6</h1>
+            <h2 className="text-gray-600">people to fill them</h2>
+          </div>
+          <div className="flex flex-col gap-1">
+            <h1 className="font-bold">Top 3%</h1>
+            <h2 className="text-gray-600">Rank by size</h2>
+          </div>
         </div>
       </div>
     </div>
