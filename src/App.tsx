@@ -4,6 +4,9 @@ import "./App.css";
 import { createContext, useEffect, useState } from "react";
 import { Outlet } from "react-router";
 
+// Contexts
+import { AuthProvider } from "./contexts/AuthContext";
+
 interface SideBarContextType {
   showSideBar: boolean;
   setShowSideBar: (value: boolean) => void;
@@ -29,13 +32,15 @@ function App() {
 
   return (
     <>
-      <SideBarContext.Provider value={{ showSideBar, setShowSideBar }}>
-        <TopBar></TopBar>
-        <main className="flex gap-12 h-[calc(100vh-4rem)] overflow-hidden">
-          <SideBar></SideBar>
-          <Outlet />
-        </main>
-      </SideBarContext.Provider>
+      <AuthProvider>
+        <SideBarContext.Provider value={{ showSideBar, setShowSideBar }}>
+          <TopBar></TopBar>
+          <main className="flex gap-12 h-[calc(100vh-4rem)] overflow-hidden">
+            <SideBar></SideBar>
+            <Outlet />
+          </main>
+        </SideBarContext.Provider>
+      </AuthProvider>
     </>
   );
 }

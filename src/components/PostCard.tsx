@@ -27,7 +27,7 @@ const PostCard = ({
   downvotes,
 }: PostcardProps) => {
   return (
-    <div className="flex flex-col gap-2 p-2 max-w-240 hover:bg-gray-50 rounded-3xl">
+    <div className="flex flex-col gap-2 p-2 max-w-180 hover:bg-gray-50 rounded-3xl">
       <div className="flex gap-2 items-center">
         <Icon
           icon={<FaRProject />}

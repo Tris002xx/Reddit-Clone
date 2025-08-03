@@ -1,25 +1,110 @@
-import Icon from "./Icon";
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth";
 import { useSideBar } from "../hooks/useSideBar";
+import Icon from "./Icon";
+import LoginModal from "./LoginModal";
 
-import { FaPlus, FaReddit, FaRegBell, FaRegMessage } from "react-icons/fa6";
+import {
+  FaPlus,
+  FaReddit,
+  FaRegBell,
+  FaRegMessage,
+  FaUser,
+} from "react-icons/fa6";
 import { RxHamburgerMenu } from "react-icons/rx";
 
 const TopBar = () => {
   const { showSideBar, setShowSideBar } = useSideBar();
+  const { user, isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
+  const [showLoginModal, setShowLoginModal] = useState(false);
+
+  const handleAuthAction = () => {
+    if (isAuthenticated) {
+      // Navigate to profile
+      navigate("/profile");
+    } else {
+      // Show login modal
+      setShowLoginModal(true);
+    }
+  };
+
+  const handleLogout = async () => {
+    await logout();
+    // Stay on current page after logout
+  };
 
   return (
-    <nav className="sticky top-0 flex p-2 items-center border-b-1 border-gray-300 bg-white z-100">
-      <button onClick={() => setShowSideBar(!showSideBar)}>
-        <RxHamburgerMenu
-          size={28}
-          className="lg:hidden bg-white hover:bg-gray-100 rounded-2xl p-1"
-        />
-      </button>
-      <Icon icon={<FaReddit />} title="Threadit" href="" color="#FF4500" />
-      <Icon icon={<FaRegMessage />} title="Message" href="" color="#FF4500" />
-      <Icon icon={<FaPlus />} title="Create" href="" color="#FF4500" />
-      <Icon icon={<FaRegBell />} title="Inbox" href="" color="#FF4500" />
-    </nav>
+    <>
+      <nav className="sticky top-0 flex p-2 items-center justify-between border-b-1 border-gray-300 bg-white z-100">
+        <div className="flex items-center">
+          <button onClick={() => setShowSideBar(!showSideBar)}>
+            <RxHamburgerMenu
+              size={28}
+              className="lg:hidden bg-white hover:bg-gray-100 rounded-2xl p-1"
+            />
+          </button>
+          <button onClick={() => navigate("/")} className="cursor-pointer">
+            <Icon
+              icon={<FaReddit />}
+              title="Threadit"
+              href=""
+              color="#FF4500"
+            />
+          </button>
+          <Icon
+            icon={<FaRegMessage />}
+            title="Message"
+            href=""
+            color="#FF4500"
+          />
+
+          {isAuthenticated && (
+            <Icon
+              icon={<FaPlus />}
+              title="Create"
+              href="/submit"
+              color="#FF4500"
+            />
+          )}
+          <Icon icon={<FaRegBell />} title="Inbox" href="" color="#FF4500" />
+        </div>
+
+        <div className="flex items-center gap-2">
+          {isAuthenticated ? (
+            <>
+              <button
+                onClick={handleAuthAction}
+                className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 cursor-pointer text-gray-700 font-medium py-2 px-4 rounded-3xl transition-colors"
+              >
+                <FaUser size={16} />
+                <span className="hidden sm:inline">{user?.username}</span>
+              </button>
+              <button
+                onClick={handleLogout}
+                className="bg-red-600 hover:bg-red-700 cursor-pointer text-white font-medium py-2 px-4 rounded-3xl transition-colors"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={handleAuthAction}
+              className="bg-[#FF4500] hover:bg-orange-600 cursor-pointer text-white font-medium py-2 px-7 rounded-3xl transition-colors"
+            >
+              Log In
+            </button>
+          )}
+        </div>
+      </nav>
+
+      {/* Login Modal */}
+      <LoginModal
+        isOpen={showLoginModal}
+        onClose={() => setShowLoginModal(false)}
+      />
+    </>
   );
 };
 

@@ -4,6 +4,7 @@ import { useSideBar } from "../hooks/useSideBar";
 import Icon from "./Icon";
 
 // Icons
+import { FaTachometerAlt, FaUser } from "react-icons/fa";
 import { GoHome } from "react-icons/go";
 import { RxHamburgerMenu } from "react-icons/rx";
 
@@ -11,6 +12,7 @@ interface SideBarLink {
   id: string;
   icon?: ReactElement;
   name: string;
+  href?: string; // Add href for navigation
 }
 
 interface SideBarSection {
@@ -28,22 +30,23 @@ const defaultSections: SideBarSection[] = [
   {
     id: "main",
     links: [
-      { id: "1", icon: <GoHome />, name: "Home" },
-      { id: "2", icon: <GoHome />, name: "Popular" },
-      { id: "3", icon: <GoHome />, name: "Answers" },
-      { id: "4", icon: <GoHome />, name: "Explore" },
-      { id: "5", icon: <GoHome />, name: "All" },
+      { id: "1", icon: <GoHome />, name: "Home", href: "/" },
+      {
+        id: "2",
+        icon: <FaTachometerAlt />,
+        name: "Dashboard",
+        href: "/dashboard",
+      },
+      { id: "3", icon: <GoHome />, name: "Popular", href: "/popular" },
+      { id: "4", icon: <GoHome />, name: "Explore", href: "/explore" },
     ],
   },
   {
-    id: "custom",
-    title: "CUSTOM FEEDS",
+    id: "auth",
+    title: "ACCOUNT",
     links: [
-      {
-        id: "6",
-        icon: <GoHome />,
-        name: "Create a custom feed",
-      },
+      { id: "5", icon: <FaUser />, name: "Profile", href: "/profile" },
+      { id: "6", icon: <GoHome />, name: "Settings", href: "/settings" },
     ],
   },
 ];
@@ -92,6 +95,7 @@ const SideBar = ({ className, sections = defaultSections }: SideBarProps) => {
                     <Icon
                       icon={link.icon}
                       title={link.name}
+                      href={link.href || ""}
                       color="#FF4500"
                       key={link.id}
                     />
