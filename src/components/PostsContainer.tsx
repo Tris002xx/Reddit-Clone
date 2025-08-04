@@ -1,6 +1,6 @@
 import CommentsContainer from "./CommentsContainer";
 // import PostCard from "./PostCard";
-import SubredditCard from "./SubredditCard";
+import SubthreaditCard from "./SubthreaditCard";
 
 const PostContainer = () => {
   return (
@@ -8,7 +8,22 @@ const PostContainer = () => {
       <div className="flex flex-col items-center gap-2 p-2">
         <CommentsContainer level={0}></CommentsContainer>
       </div>
-      <SubredditCard></SubredditCard>
+      <SubthreaditCard
+        subthreadit={{
+          id: 0,
+          title: "",
+          content: "",
+          author: {
+            id: 0,
+            username: "",
+            profilePictureUrl: undefined,
+          },
+          commentsCount: 0,
+          isPinned: false,
+          createdAt: "",
+          updatedAt: "",
+        }}
+      ></SubthreaditCard>
     </div>
   );
 };

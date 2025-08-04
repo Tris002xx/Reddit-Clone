@@ -16,11 +16,10 @@ function App() {
     <>
       <AuthProvider>
         <SideBarProvider>
-          <TopBar></TopBar>
-          {/* <main className="flex gap-12 h-[calc(100vh-4rem)] overflow-hidden"> */}
+          <TopBar />
           <main className="flex h-[calc(100vh-4rem)] overflow-hidden">
-            <SideBar></SideBar>
-            <Outlet />
+            <SideBar />
+            <Outlet /> 
           </main>
         </SideBarProvider>
       </AuthProvider>

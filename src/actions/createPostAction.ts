@@ -5,8 +5,10 @@ export interface PostFormData {
     content: string;
 }
 
-export const createPostAction = async ({ request }: { request: Request }) => {
+export const createPostAction = async ({ request, params }: { request: Request, params?: { subthreaditName?: string } }) => {
     const formData = await request.formData();
+    const subthreaditId = formData.get("subthreaditId") as string;
+    const subthreaditTitle = formData.get("subthreaditTitle") as string;
     const title = formData.get("title") as string;
     const content = formData.get("content") as string;
 
@@ -44,6 +46,7 @@ export const createPostAction = async ({ request }: { request: Request }) => {
             },
             body: JSON.stringify({
                 title,
+                subthreaditId, // Use the subthreaditId from the form data
                 content: content || "", // Content is optional
                 authorId,
                 isPublished: true, // Assuming we want to publish immediately
@@ -62,7 +65,9 @@ export const createPostAction = async ({ request }: { request: Request }) => {
         console.log("Post created successfully:", result);
 
         // Redirect to home page after successful post creation
-        return redirect("/");
+        // Use subthreaditTitle from form, or subthreaditName from params, or fallback to dashboard
+        const redirectPath = subthreaditTitle || params?.subthreaditName || 'dashboard';
+        return redirect(`/subthreadit/${redirectPath}`);
 
     } catch (error) {
         console.error("Error creating post:", error);

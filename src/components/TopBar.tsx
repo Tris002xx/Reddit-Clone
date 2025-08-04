@@ -95,7 +95,7 @@ const TopBar = () => {
               </button>
               <button
                 onClick={handleLogout}
-                className="bg-red-600 hover:bg-red-700 cursor-pointer text-white font-medium py-2 px-4 rounded-3xl transition-colors"
+                className="bg-[#FF4500] hover:bg-red-700 cursor-pointer text-white font-medium py-2 px-4 rounded-3xl transition-colors"
               >
                 Logout
               </button>

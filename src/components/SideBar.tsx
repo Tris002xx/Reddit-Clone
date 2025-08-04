@@ -4,9 +4,10 @@ import { useSideBar } from "../hooks/useSideBar";
 import Icon from "./Icon";
 
 // Icons
-import { FaTachometerAlt, FaUser } from "react-icons/fa";
+
 import { GoHome } from "react-icons/go";
 import { RxHamburgerMenu } from "react-icons/rx";
+import { FaUser } from "react-icons/fa6";
 
 interface SideBarLink {
   id: string;
@@ -31,12 +32,6 @@ const defaultSections: SideBarSection[] = [
     id: "main",
     links: [
       { id: "1", icon: <GoHome />, name: "Home", href: "/" },
-      {
-        id: "2",
-        icon: <FaTachometerAlt />,
-        name: "Dashboard",
-        href: "/dashboard",
-      },
       { id: "3", icon: <GoHome />, name: "Popular", href: "/popular" },
       { id: "4", icon: <GoHome />, name: "Explore", href: "/explore" },
     ],

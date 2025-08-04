@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Form, useActionData, useNavigate, useNavigation } from "react-router";
 import { useAuth } from "../hooks/useAuth";
+import SearchBar from "./SearchBar";
 
-const PostForm: React.FC = () => {
+interface PostFormProps {
+  defaultSubthreadit?: string;
+}
+
+const PostForm: React.FC<PostFormProps> = ({ defaultSubthreadit }) => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const { isAuthenticated, isLoading } = useAuth();
@@ -25,15 +30,16 @@ const PostForm: React.FC = () => {
         <h1 className="font-bold text-2xl">Create post</h1>
         <h2 className="font-medium text-sm">Drafts</h2>
       </div>
-      <button className="p-2 bg-gray-100 w-58">Select a community</button>
 
-      <div className="flex gap-8 p-2">
-        <h2 className="font-medium text-sm">Text</h2>
-        <h2 className="font-medium text-sm">Images & Video</h2>
-        <h2 className="font-medium text-sm">Link</h2>
-        <h2 className="font-medium text-sm">Poll</h2>
-      </div>
       <Form method="post" className="space-y-4">
+        <SearchBar defaultValue={defaultSubthreadit} />
+
+        <div className="flex gap-8 p-2">
+          <h2 className="font-medium text-sm">Text</h2>
+          <h2 className="font-medium text-sm">Images & Video</h2>
+          <h2 className="font-medium text-sm">Link</h2>
+          <h2 className="font-medium text-sm">Poll</h2>
+        </div>
         <div className="flex flex-col gap-2">
           <input
             type="text"
