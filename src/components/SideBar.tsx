@@ -108,7 +108,8 @@ const SideBar = ({ className, sections = defaultSections }: SideBarProps) => {
       </nav>
 
       <button
-        className="hidden lg:block lg:relative lg:right-16 lg:w-1 lg:h-1 lg:top-12"
+        // className="hidden lg:block lg:relative lg:right-16 lg:w-1 lg:h-1 lg:top-12"
+        className="hidden lg:block lg:relative lg:right-4 lg:w-1 lg:h-1 lg:top-12"
         onClick={() => setShowSideBar(!showSideBar)}
       >
         <RxHamburgerMenu

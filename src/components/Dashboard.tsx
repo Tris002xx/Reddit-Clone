@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { useLoaderData } from "react-router";
 
-import PostCard from "./PostCard";
-import ProtectedRoute from "./ProtectedRoute";
+import PostCard from "../components/PostCard";
+import ProtectedRoute from "../components/ProtectedRoute";
 
 const Dashboard = () => {
   const data = useLoaderData() as {

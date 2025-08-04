@@ -49,26 +49,38 @@ const TopBar = () => {
             <Icon
               icon={<FaReddit />}
               title="Threadit"
-              href=""
+              href="/"
               color="#FF4500"
             />
           </button>
-          <Icon
-            icon={<FaRegMessage />}
-            title="Message"
-            href=""
-            color="#FF4500"
-          />
 
           {isAuthenticated && (
-            <Icon
-              icon={<FaPlus />}
-              title="Create"
-              href="/submit"
-              color="#FF4500"
-            />
+            <>
+              <Icon
+                icon={<FaRegMessage />}
+                title="Message"
+                href=""
+                color="#FF4500"
+              />
+              <button
+                onClick={() => navigate("/submit")}
+                className="cursor-pointer"
+              >
+                <Icon
+                  icon={<FaPlus />}
+                  title="Create"
+                  href=""
+                  color="#FF4500"
+                />
+              </button>
+              <Icon
+                icon={<FaRegBell />}
+                title="Inbox"
+                href=""
+                color="#FF4500"
+              />
+            </>
           )}
-          <Icon icon={<FaRegBell />} title="Inbox" href="" color="#FF4500" />
         </div>
 
         <div className="flex items-center gap-2">
@@ -91,9 +103,9 @@ const TopBar = () => {
           ) : (
             <button
               onClick={handleAuthAction}
-              className="bg-[#FF4500] hover:bg-orange-600 cursor-pointer text-white font-medium py-2 px-7 rounded-3xl transition-colors"
+              className="bg-[#FF4500] hover:bg-orange-600 cursor-pointer text-white py-2 px-4 rounded-3xl transition-colors"
             >
-              Log In
+              <h3>Log In</h3>
             </button>
           )}
         </div>

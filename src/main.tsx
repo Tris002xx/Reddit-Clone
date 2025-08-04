@@ -5,28 +5,35 @@ import "./index.css";
 
 // Components
 import App from "./App.tsx";
-import Dashboard from "./components/Dashboard";
-import Home from "./components/Home";
-import PostsContainer from "./components/PostsContainer.tsx";
-import PostForm from "./components/PostForm.tsx";
 
 // Pages
 import ProfilePage from "./pages/ProfilePage.tsx";
+import HomePage from "./pages/HomePage.tsx";
+import DashboardPage from "./pages/DashboardPage.tsx";
 
 // Loaders
 import DashboardLoader from "./loaders/DashboardLoader.ts";
-import PostsLoader from "./loaders/postsLoader.ts";
+import PostsLoader from "./loaders/PostsLoader.ts";
+
+// Actions
+import createPostAction from "./actions/createPostAction.ts";
+import OverviewPostPage from "./pages/OverviewPostPage.tsx";
+import PostFormPage from "./pages/PostFormPage.tsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: App,
     children: [
-      { index: true, loader: PostsLoader, Component: Home }, // Home page - publicly accessible
-      { path: "dashboard", loader: DashboardLoader, Component: Dashboard }, // Keep dashboard for authenticated users
-      { path: "post", Component: PostsContainer },
+      { index: true, loader: PostsLoader, Component: HomePage },
+      { path: "dashboard", loader: DashboardLoader, Component: DashboardPage },
+      { path: "post", Component: OverviewPostPage },
       { path: "profile", Component: ProfilePage },
-      { path: "submit", Component: PostForm },
+      {
+        path: "submit",
+        action: createPostAction,
+        Component: PostFormPage,
+      },
     ],
   },
 ]);

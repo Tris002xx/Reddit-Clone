@@ -1,9 +1,9 @@
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { useLoaderData } from "react-router";
 
 import PostCard from "./PostCard";
 
-const Home = () => {
+const Home: React.FC = () => {
   const data = useLoaderData() as {
     data: Array<{
       id: string;
@@ -25,7 +25,7 @@ const Home = () => {
 
   return (
     <div className="flex flex-1 justify-center overflow-y-auto">
-      <div className="flex flex-col items-center gap-2 p-2">
+      <div className="flex flex-col gap-2 p-2">
         {data.data && data.data.length > 0 ? (
           data.data.map((post) => (
             <PostCard

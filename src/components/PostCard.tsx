@@ -27,35 +27,38 @@ const PostCard = ({
   downvotes,
 }: PostcardProps) => {
   return (
-    <div className="flex flex-col gap-2 p-2 max-w-180 hover:bg-gray-50 rounded-3xl">
-      <div className="flex gap-2 items-center">
-        <Icon
-          icon={<FaRProject />}
-          title={author.username}
-          className="font-medium"
-        ></Icon>
-        <h2 className="text-gray-400">{createdAt}</h2>
-      </div>
-      <h1 className="text-2xl font-medium">{title}</h1>
-      <h2>{content}</h2>
+    <>
+      <hr className="text-gray-200" />
+      <div className="flex flex-col gap-2 p-2 w-180 hover:bg-gray-50 rounded-3xl">
+        <div className="flex gap-2 items-center">
+          <Icon
+            icon={<FaRProject />}
+            title={author.username}
+            className="font-medium"
+          ></Icon>
+          <h2 className="text-gray-400">{createdAt}</h2>
+        </div>
+        <h1 className="text-2xl font-medium">{title}</h1>
+        <h2>{content}</h2>
 
-      <div className="flex gap-2">
-        <Icon
-          icon={<FaArrowUp />}
-          title={upvotes.length.toString()}
-          href=""
-          size="16"
-          className="bg-gray-50"
-        ></Icon>
-        <Icon
-          icon={<FaArrowDown />}
-          title={downvotes.length.toString()}
-          href=""
-          size="16"
-          className="bg-gray-50"
-        ></Icon>
+        <div className="flex gap-2">
+          <Icon
+            icon={<FaArrowUp />}
+            title={upvotes.length.toString()}
+            href=""
+            size="16"
+            className="bg-gray-50"
+          ></Icon>
+          <Icon
+            icon={<FaArrowDown />}
+            title={downvotes.length.toString()}
+            href=""
+            size="16"
+            className="bg-gray-50"
+          ></Icon>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

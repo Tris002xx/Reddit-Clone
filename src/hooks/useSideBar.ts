@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { SideBarContext } from "../App";
+import SideBarContext from "../contexts/SideBarContext";
 
 export const useSideBar = () => {
     const context = useContext(SideBarContext);
