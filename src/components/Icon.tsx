@@ -28,7 +28,7 @@ const Icon = ({
       <a
         href={href}
         className={
-          "flex gap-2 p-2 items-center hover:bg-gray-100 rounded-3xl " +
+          "ease-in-out duration-300 flex gap-2 p-2 items-center rounded-3xl light:bg-white light:hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 " +
           className
         }
       >

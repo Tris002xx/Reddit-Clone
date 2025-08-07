@@ -6,6 +6,7 @@ import { Outlet } from "react-router";
 // Contexts
 import { AuthProvider } from "./contexts/AuthContext";
 import { SideBarProvider } from "./contexts/SideBarContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
 
 // Components
 import SideBar from "./components/SideBar";
@@ -15,13 +16,17 @@ function App() {
   return (
     <>
       <AuthProvider>
-        <SideBarProvider>
-          <TopBar />
-          <main className="flex h-[calc(100vh-4rem)] overflow-hidden">
-            <SideBar />
-            <Outlet /> 
-          </main>
-        </SideBarProvider>
+        <ThemeProvider>
+          <SideBarProvider>
+            <div className="dark:bg-gray-800 dark:text-white ease-in-out duration-300">
+              <TopBar />
+              <main className="flex h-[calc(100vh-4rem)] overflow-hidden">
+                <SideBar />
+                <Outlet />
+              </main>
+            </div>
+          </SideBarProvider>
+        </ThemeProvider>
       </AuthProvider>
     </>
   );

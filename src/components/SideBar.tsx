@@ -63,7 +63,7 @@ const SideBar = ({ className, sections = defaultSections }: SideBarProps) => {
         className={twMerge(
           className,
           // Mobile: fixed overlay, Desktop: normal sidebar
-          "fixed lg:relative transition-all border-r-1 border-gray-300 ease-in-out duration-300 h-screen overflow-y-auto bg-white",
+          "fixed lg:relative transition-all border-r-1 border-gray-300 ease-in-out duration-300 h-screen overflow-y-auto light:bg-white dark:bg-gray-800",
           // Mobile positioning and z-index
           "top-14 left-0 z-50 lg:z-auto lg:top-0",
           // Width and visibility logic
@@ -109,7 +109,7 @@ const SideBar = ({ className, sections = defaultSections }: SideBarProps) => {
       >
         <RxHamburgerMenu
           size={28}
-          className="border-1 border-black bg-white hover:bg-gray-100 rounded-2xl p-1"
+          className="cursor-pointer border-1 light:border-black light:bg-white light:hover:bg-gray-100  dark:border-white dark:bg-gray-900 dark:hover:bg-gray-700 rounded-2xl p-1"
         />
       </button>
     </>

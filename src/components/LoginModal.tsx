@@ -108,15 +108,15 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
         onClick={handleClose}
       />
       <div className="flex items-center justify-center">
-        <div className="fixed top-14 bg-white rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto z-300">
+        <div className="fixed top-14 rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto z-300 light:bg-white dark:bg-gray-800">
           {/* Header */}
           <div className="flex justify-between items-center p-6 border-b">
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2 className="text-2xl font-bold light:text-gray-900 dark:text-white">
               {isLogin ? "Log In" : "Sign Up"}
             </h2>
             <button
               onClick={handleClose}
-              className="text-gray-500 hover:text-gray-700 transition-colors"
+              className="text-gray-500 hover:light:text-gray-900 dark:text-white transition-colors"
             >
               <FaTimes size={20} />
             </button>
@@ -156,7 +156,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                 <div>
                   <label
                     htmlFor="username"
-                    className="block text-sm font-medium text-gray-700 mb-1"
+                    className="block text-sm font-medium light:text-gray-900 dark:text-white mb-1"
                   >
                     Username
                   </label>
@@ -175,7 +175,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-gray-700 mb-1"
+                  className="block text-sm font-medium light:text-gray-900 dark:text-white mb-1"
                 >
                   Email
                 </label>
@@ -193,7 +193,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
               <div>
                 <label
                   htmlFor="password"
-                  className="block text-sm font-medium text-gray-700 mb-1"
+                  className="block text-sm font-medium light:text-gray-900 dark:text-white mb-1"
                 >
                   Password
                 </label>
@@ -212,7 +212,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                 <div>
                   <label
                     htmlFor="confirmPassword"
-                    className="block text-sm font-medium text-gray-700 mb-1"
+                    className="block text-sm font-medium light:text-gray-900 dark:text-white mb-1"
                   >
                     Confirm Password
                   </label>
@@ -250,7 +250,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             </form>
 
             {/* Footer */}
-            <div className="mt-6 text-center text-sm text-gray-600">
+            <div className="mt-6 text-center text-sm light:text-gray-900 dark:text-white">
               {isLogin
                 ? "Don't have an account? "
                 : "Already have an account? "}

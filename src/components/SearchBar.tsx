@@ -23,7 +23,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ defaultValue }) => {
         setLoading(true);
         try {
           const response = await fetch(
-            `http://localhost:3000/api/subthreadits/name/${encodeURIComponent(
+            `http://localhost:3000/api/subthreadits/${encodeURIComponent(
               defaultValue
             )}`
           );

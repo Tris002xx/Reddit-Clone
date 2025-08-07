@@ -4,6 +4,7 @@ import { useAuth } from "../hooks/useAuth";
 import { useSideBar } from "../hooks/useSideBar";
 import Icon from "./Icon";
 import LoginModal from "./LoginModal";
+import { useTheme } from "../hooks/useTheme";
 
 import {
   FaPlus,
@@ -15,6 +16,7 @@ import {
 import { RxHamburgerMenu } from "react-icons/rx";
 
 const TopBar = () => {
+  const { osTheme, setTheme } = useTheme();
   const { showSideBar, setShowSideBar } = useSideBar();
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
@@ -37,12 +39,12 @@ const TopBar = () => {
 
   return (
     <>
-      <nav className="sticky top-0 flex p-2 items-center justify-between border-b-1 border-gray-300 bg-white z-100">
+      <nav className="ease-in-out duration-300 sticky top-0 flex p-2 items-center justify-between border-b-1 border-gray-300 z-100 light:bg-white dark:bg-gray-800">
         <div className="flex items-center">
           <button onClick={() => setShowSideBar(!showSideBar)}>
             <RxHamburgerMenu
               size={28}
-              className="lg:hidden bg-white hover:bg-gray-100 rounded-2xl p-1"
+              className="lg:hidden rounded-2xl p-1 light:bg-white light:hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700"
             />
           </button>
           <button onClick={() => navigate("/")} className="cursor-pointer">
@@ -108,6 +110,11 @@ const TopBar = () => {
               <h3>Log In</h3>
             </button>
           )}
+          <div className="flex gap-2">
+            <button onClick={() => setTheme("dark")}>Dark</button>
+            <button onClick={() => setTheme("light")}>Light</button>
+            <button onClick={() => setTheme(osTheme())}>Os System</button>
+          </div>
         </div>
       </nav>
 
