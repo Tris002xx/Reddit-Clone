@@ -50,6 +50,7 @@ const Subthreadit: React.FC = () => {
   return (
     <>
       <div className="flex flex-col m-auto mt-2 items-center flex-1 max-w-300 p-4 h-screen">
+        {/* Header */}
         <div className="flex w-full justify-between items-center mb-4 p-2 flex-shrink-0">
           <h1 className="text-2xl font-bold">t/{subthreadit.title}</h1>
           <div className="flex gap-2">
@@ -69,6 +70,7 @@ const Subthreadit: React.FC = () => {
             </button>
           </div>
         </div>
+        {/* Content */}
         <div className="flex w-full justify-between gap-10 flex-1 min-h-0">
           <div className="flex-1 overflow-y-auto pb-8">
             <Dashboard posts={posts} pagination={pagination} />

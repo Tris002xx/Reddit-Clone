@@ -1,9 +1,15 @@
-import React from "react";
-// import ProtectedRoute from "../components/ProtectedRoute";
-import PostCointaner from "../components/PostsContainer";
+import React, { useEffect } from "react";
+import PostCointainer from "../components/PostsContainer";
+import { useLoaderData } from "react-router";
+import type { Post } from "../types/common";
 
 const PostPage: React.FC = () => {
-  return <PostCointaner />;
+  const data = useLoaderData() as {
+    data: Post;
+  };
+
+  useEffect(() => console.log(data.data));
+  return <PostCointainer post={data.data} />;
 };
 
 export default PostPage;

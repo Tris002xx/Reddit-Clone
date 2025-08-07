@@ -12,11 +12,13 @@ import ProfilePage from "./pages/ProfilePage.tsx";
 import SubthreaditPage from "./pages/SubthreaditPage.tsx";
 
 // Loaders
-import DashboardLoader from "./loaders/DashboardLoader.ts";
 import PostsLoader from "./loaders/PostsLoader.ts";
+import SubthreaditLoader from "./loaders/SubthreaditLoader.ts";
 
 // Actions
+import createCommentAction from "./actions/createCommentAction.ts";
 import createPostAction from "./actions/createPostAction.ts";
+import SinglePostLoader from "./loaders/SinglePostLoader.ts";
 import OverviewPostPage from "./pages/OverviewPostPage.tsx";
 import PostFormPage from "./pages/PostFormPage.tsx";
 
@@ -40,8 +42,14 @@ const router = createBrowserRouter([
       },
       {
         path: "subthreadit/:subthreaditName",
-        loader: DashboardLoader,
+        loader: SubthreaditLoader,
         Component: SubthreaditPage,
+      },
+      {
+        path: "subthreadit/:subthreaditName/:postId",
+        loader: SinglePostLoader,
+        action: createCommentAction,
+        Component: OverviewPostPage,
       },
     ],
   },

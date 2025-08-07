@@ -71,12 +71,6 @@ const SearchBar: React.FC<SearchBarProps> = ({ defaultValue }) => {
     return () => clearTimeout(debounceTimer);
   }, [displayValue]);
 
-  //   const handleSubmit = (e: React.FormEvent) => {
-  //     e.preventDefault();
-  //     // Handle form submission logic here
-  //     console.log("Searching for:", title);
-  //   };
-
   return (
     <div className="relative w-full max-w-md">
       {/* Hidden input for the actual ID value */}

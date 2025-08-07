@@ -1,20 +1,9 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useLoaderData } from "react-router";
 
 import PostCard from "../components/PostCard";
 
-interface Post {
-  id: string;
-  title: string;
-  content: string;
-  authorId: string;
-  createdAt: string;
-  updatedAt: string;
-  isPublished: boolean;
-  author: { id: string; username: string; profilePictureUrl: string };
-  upvotes: Array<{ id: string }>;
-  downvotes: Array<{ id: string }>;
-}
+import type { Post } from "../types/common";
 
 interface DashboardProps {
   posts?: Post[];
@@ -43,11 +32,6 @@ const Dashboard = ({ posts: propsPosts }: DashboardProps) => {
   const posts = useMemo(() => {
     return propsPosts || loaderData?.posts || loaderData?.data || [];
   }, [propsPosts, loaderData]);
-
-  useEffect(() => {
-    console.log("Loaded dashboard data:", posts);
-  }, [posts]);
-
   return (
     // <div className="flex flex-1 justify-center overflow-y-auto">
     <div className="flex flex-col gap-2 p-2">

@@ -1,31 +1,15 @@
-import React, { useEffect } from "react";
 import { useLoaderData } from "react-router";
-
 import PostCard from "./PostCard";
+import type { Post } from "../types/common";
 
 const Home: React.FC = () => {
   const data = useLoaderData() as {
-    data: Array<{
-      id: string;
-      title: string;
-      content: string;
-      authorId: string;
-      createdAt: string;
-      updatedAt: string;
-      isPublished: boolean;
-      author: { id: string; username: string; profilePictureUrl: string };
-      upvotes: Array<{ id: string }>;
-      downvotes: Array<{ id: string }>;
-    }>;
+    data: Array<Post>;
   };
-
-  useEffect(() => {
-    console.log("Loaded posts data:", data.data); // Only runs once per data change
-  }, [data]);
 
   return (
     <div className="flex flex-1 justify-center overflow-y-auto">
-      <div className="flex flex-col gap-2 p-2">
+      <div className="flex flex-col gap-2 p-2 w-full max-w-4xl">
         {data.data && data.data.length > 0 ? (
           data.data.map((post) => (
             <PostCard

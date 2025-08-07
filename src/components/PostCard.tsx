@@ -29,7 +29,7 @@ const PostCard = ({
   return (
     <>
       <hr className="text-gray-200" />
-      <div className="flex flex-col gap-2 p-2 w-180 hover:bg-gray-50 rounded-3xl">
+      <div className="flex flex-col gap-2 p-2 w-full hover:bg-gray-50 rounded-3xl">
         <div className="flex gap-2 items-center">
           <Icon
             icon={<FaRProject />}
@@ -38,8 +38,8 @@ const PostCard = ({
           ></Icon>
           <h2 className="text-gray-400">{createdAt}</h2>
         </div>
-        <h1 className="text-2xl font-medium">{title}</h1>
-        <h2>{content}</h2>
+        <h1 className="text-2xl font-medium break-words">{title}</h1>
+        <h2 className="break-words whitespace-pre-wrap">{content}</h2>
 
         <div className="flex gap-2">
           <Icon
