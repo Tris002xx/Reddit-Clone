@@ -3,7 +3,7 @@ import formatDate from "../utils/formatDate";
 
 interface SubthreaditCardProps {
   subthreadit: {
-    id: number;
+    id: string;
     title: string;
     content: string;
     author: {
@@ -25,9 +25,6 @@ const SubthreaditCard = ({ subthreadit }: SubthreaditCardProps) => {
     <div className="hidden lg:block max-w-100 h-fit p-2 rounded-xl light:bg-gray-100 dark:bg-gray-700 ease-in-out duration-300">
       <div className="flex p-2 justify-between items-center">
         <h1 className="text-xl font-medium">t/{displayData.title}</h1>
-        {/* <button className="bg-green-900 text-white font-medium pt-2 pb-2 p-7 rounded-3xl">
-          Join
-        </button> */}
       </div>
       <div className="flex flex-col gap-4 p-2">
         <div>

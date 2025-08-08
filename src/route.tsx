@@ -7,7 +7,6 @@ import "./index.css";
 import App from "./App.tsx";
 
 // Pages
-import HomePage from "./pages/HomePage.tsx";
 import ProfilePage from "./pages/ProfilePage.tsx";
 import SubthreaditPage from "./pages/SubthreaditPage.tsx";
 
@@ -26,9 +25,9 @@ const router = createBrowserRouter([
   {
     path: "/",
     Component: App,
+
     children: [
-      { index: true, loader: PostsLoader, Component: HomePage },
-      { path: "post", Component: OverviewPostPage },
+      { index: true, loader: PostsLoader, Component: SubthreaditPage },
       { path: "profile", Component: ProfilePage },
       {
         path: "submit",

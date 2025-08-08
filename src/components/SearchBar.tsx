@@ -90,11 +90,11 @@ const SearchBar: React.FC<SearchBarProps> = ({ defaultValue }) => {
 
       {/* Suggestions dropdown */}
       {suggestions.length > 0 && (
-        <div className="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-lg mt-1 shadow-lg z-10">
+        <div className="absolute top-full left-0 right-0 border light:bg-white light:border-gray-200 dark:bg-gray-700 dar rounded-lg mt-1 shadow-lg z-10">
           {suggestions.map((suggestion, index) => (
             <div
               key={index}
-              className="p-2 hover:bg-gray-100 cursor-pointer"
+              className="p-2 light:hover:bg-gray-100 dark:hover:bg-gray-600 cursor-pointer"
               onClick={() => {
                 setDisplayValue(suggestion.title); // Show the title to user
                 setActualValue(suggestion.id); // Store the ID as the actual value

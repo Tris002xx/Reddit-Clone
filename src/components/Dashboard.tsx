@@ -49,6 +49,7 @@ const Dashboard = ({ posts: propsPosts }: DashboardProps) => {
             author={post.author}
             upvotes={post.upvotes}
             downvotes={post.downvotes}
+            subthreadit={post.subthreadit}
           />
         ))
       ) : (
