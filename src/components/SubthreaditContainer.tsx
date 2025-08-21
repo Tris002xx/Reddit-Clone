@@ -8,6 +8,7 @@ import Icon from "../components/Icon";
 import SubthreaditCard from "../components/SubthreaditCard";
 
 // Types
+import { useDivScrollRestoration } from "../hooks/useDivScrollRestoration";
 import type { Subthreadit } from "../types/common";
 type SubthreaditContainerProps = Subthreadit;
 
@@ -17,6 +18,7 @@ const SubthreaditContainer: React.FC<SubthreaditContainerProps> = ({
   pagination,
 }) => {
   const navigate = useNavigate();
+  const scrollRef = useDivScrollRestoration("SubthreaditContainer");
   return (
     <>
       <div className="flex flex-col m-auto mt-2 items-center flex-1 max-w-300 p-4 h-screen">
@@ -42,7 +44,7 @@ const SubthreaditContainer: React.FC<SubthreaditContainerProps> = ({
         </div>
         {/* Content */}
         <div className="flex w-full justify-between gap-10 flex-1 min-h-0">
-          <div className="flex-1 overflow-y-auto pb-8">
+          <div className="flex-1 overflow-y-auto pb-8" ref={scrollRef}>
             <Dashboard posts={posts} pagination={pagination} />
           </div>
           <div className="sticky top-0 self-start">

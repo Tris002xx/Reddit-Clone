@@ -68,15 +68,15 @@ const SideBar = ({ className, sections = defaultSections }: SideBarProps) => {
           "top-14 left-0 z-50 lg:z-auto lg:top-0",
           // Width and visibility logic
           showSideBar
-            ? "w-[350px] translate-x-0"
-            : "w-[350px] -translate-x-full lg:translate-x-0 lg:w-[20px]"
+            ? "w-[300px] translate-x-0"
+            : "w-[300px] -translate-x-full lg:translate-x-0 lg:w-[20px]"
         )}
       >
         {showSideBar && (
           <>
             {sections.map((section) => (
               <ul
-                className="border-b-1 border-gray-100 p-2 mt-2 mb-0 m-4 min-w-[200px]"
+                className="border-b-1 border-gray-100 p-2 mt-2 mb-0 m-4"
                 key={section.id}
               >
                 {section.title && (

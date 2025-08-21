@@ -24,8 +24,7 @@ import PostFormPage from "./pages/PostFormPage.tsx";
 const router = createBrowserRouter([
   {
     path: "/",
-    Component: App,
-
+    element: <App />,
     children: [
       { index: true, loader: PostsLoader, Component: SubthreaditPage },
       { path: "profile", Component: ProfilePage },
