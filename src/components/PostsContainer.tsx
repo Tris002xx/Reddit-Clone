@@ -5,13 +5,15 @@ import CommentsContainer from "./CommentsContainer";
 import Icon from "./Icon";
 import PostCard from "./PostCard";
 import SubthreaditCard from "./SubthreaditCard";
-import { useNavigate } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 
 interface PostContainerProps {
   post: Post;
 }
 
 const PostContainer = ({ post }: PostContainerProps) => {
+  const data = useLoaderData().comments.data;
+  console.log(data);
   const navigate = useNavigate();
   return (
     <div className="flex flex-1 p-2 justify-center overflow-y-auto">
@@ -36,7 +38,7 @@ const PostContainer = ({ post }: PostContainerProps) => {
           downvotes={post.downvotes}
         ></PostCard>
         <CommentForm></CommentForm>
-        <CommentsContainer level={0}></CommentsContainer>
+        <CommentsContainer level={0} data={data}></CommentsContainer>
       </div>
       <SubthreaditCard
         subthreadit={{

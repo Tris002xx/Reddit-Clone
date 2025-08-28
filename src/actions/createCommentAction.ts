@@ -6,6 +6,7 @@ export const createCommentAction = async ({ request }: { request: Request, param
     const formData = await request.formData();
     const postId = request.url.split('/').pop() || '';
     const content = formData.get("content") as string;
+    const parentCommentId = formData.get("parentCommentId") as string;
 
     // Validate form data
     if (!content) {
@@ -39,8 +40,9 @@ export const createCommentAction = async ({ request }: { request: Request, param
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({// Use the subthreaditId from the form data
-                content: content,
+            body: JSON.stringify({
+                parentCommentId,
+                content,
                 authorId,
                 postId,
                 isEdited: false,

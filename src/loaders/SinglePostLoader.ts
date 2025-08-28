@@ -5,6 +5,8 @@ interface PostLoaderParams {
     };
 }
 
+import CommentsLoader from "./CommentsLoader";
+
 const SinglePostLoader = async ({ params }: PostLoaderParams) => {
     const { postId } = params;
 
@@ -18,8 +20,11 @@ const SinglePostLoader = async ({ params }: PostLoaderParams) => {
         throw new Error("Failed to fetch post");
     }
 
+    const comments = await CommentsLoader(postId);
+
+
     const item = await response.json();
-    return item;
+    return { ...item, comments };
 };
 
 export default SinglePostLoader;

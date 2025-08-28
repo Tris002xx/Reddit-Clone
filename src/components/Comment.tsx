@@ -6,17 +6,19 @@ import {
   FaRProject,
 } from "react-icons/fa6";
 import CommentsContainer from "./CommentsContainer";
+import type { CommentData } from "./CommentsContainer";
 import Icon from "./Icon";
 import { useState } from "react";
+import CommentForm from "./CommentForm";
 
 interface CommentProps {
-  level?: number;
-  maxDepth?: number;
+  id: string;
+  level: number;
+  content: string;
+  replies: CommentData[];
 }
-const Comment = ({ level = 0, maxDepth = 5 }: CommentProps) => {
-  const shouldShowReplies = level <= maxDepth;
+const Comment = ({ level, content, replies, id }: CommentProps) => {
   const [show, setShow] = useState(false);
-
   return (
     <div className="flex flex-col gap-2 p-2 max-w-240 rounded-3xl">
       <div className="flex gap-2 items-center">
@@ -27,13 +29,8 @@ const Comment = ({ level = 0, maxDepth = 5 }: CommentProps) => {
         ></Icon>
         <h2 className="text-gray-400">12h ago</h2>
       </div>
-
       <div className="p-2">
-        <p>
-          Not gonna lie. This entire subreddit makes IT seem like it’s a
-          terrible career path. I don’t know if this is biased or not but… not
-          looking positive that’s for sure.
-        </p>
+        <p>{content}</p>
       </div>
       <div className="flex gap-2">
         <button onClick={() => setShow(!show)}>
@@ -62,14 +59,9 @@ const Comment = ({ level = 0, maxDepth = 5 }: CommentProps) => {
           className="bg-gray-50"
         ></Icon>
       </div>
+      <CommentForm id={id}></CommentForm>
 
-      {shouldShowReplies && (
-        <CommentsContainer
-          level={level + 1}
-          maxDepth={maxDepth}
-          visible={show}
-        />
-      )}
+      <CommentsContainer level={level + 1} visible={show} data={replies} />
     </div>
   );
 };

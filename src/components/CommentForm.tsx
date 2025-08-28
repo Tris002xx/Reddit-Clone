@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Form, useActionData, useNavigation } from "react-router";
 
-const CommentForm = () => {
+interface CommentFormProps {
+  id?: string;
+}
+
+export const CommentForm = ({ id }: CommentFormProps) => {
   const [content, setContent] = useState("");
   const actionData = useActionData() as
     | { error?: string; success?: boolean }
@@ -14,6 +18,14 @@ const CommentForm = () => {
     <div className="mt-4 p-2 rounded-lg w-full">
       <h3 className="text-lg font-medium mb-3">Add a comment</h3>
       <Form method="post" className="space-y-3">
+        {id && (
+          <textarea
+            id="parentCommentId"
+            name="parentCommentId"
+            value={id}
+            hidden
+          />
+        )}
         <textarea
           id="content"
           name="content"
